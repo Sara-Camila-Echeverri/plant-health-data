@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Calculadora local del Índice de Salud Vegetal.">
+    <title>Índice de Salud Vegetal</title>
+    <link rel="stylesheet" href="/estilos.css">
+    <script src="/interfaz.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="contenedor barra-superior">
+            <div class="marca">
+                <span class="marca-icono" aria-hidden="true"></span>
+                Salud vegetal
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Vistas del proyecto">
+                <button type="button" role="tab" id="tab-diagnostico" aria-controls="vista-diagnostico" aria-selected="true">Diagnóstico</button>
+                <button type="button" role="tab" id="tab-graficas" aria-controls="vista-graficas" aria-selected="false" tabindex="-1">Gráficas</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section id="vista-diagnostico" role="tabpanel" aria-labelledby="tab-diagnostico">
+            <header class="encabezado">
+                <h1>Índice de Salud Vegetal</h1>
+                <p>Ingresa las mediciones de tu planta para calcular su índice y ver qué variables influyen en el resultado.</p>
+            </header>
+
+            <div class="espacio-trabajo">
+                <section class="panel" aria-labelledby="titulo-mediciones">
+                    <header class="panel-encabezado">
+                        <h2 id="titulo-mediciones">Mediciones</h2>
+                        <button class="boton secundario" type="button" id="ejemplo" disabled>Probar ejemplo</button>
+                    </header>
+                    <form id="mediciones">
+                        <div id="campos" aria-busy="true">
+                            <p class="texto-secundario">Cargando las variables…</p>
+                        </div>
+                        <p id="error" class="error" role="alert" hidden></p>
+                        <div class="acciones">
+                            <button class="boton primario" type="submit" id="calcular" disabled>Calcular índice</button>
+                            <button class="boton discreto" type="reset" id="limpiar" disabled>Limpiar</button>
+                        </div>
+                    </form>
+                </section>
+
+                <aside class="panel resultado" aria-labelledby="titulo-resultado">
+                    <header class="panel-encabezado">
+                        <h2 id="titulo-resultado">Resultado</h2>
+                    </header>
+                    <div class="resultado-contenido" aria-live="polite" id="resultado">
+                        <div class="tarjeta-indice">
+                            <div class="lectura">
+                                <span class="valor" id="valor">—</span>
+                                <span class="unidad-indice">/ 100</span>
+                            </div>
+                            <div class="escala" aria-hidden="true">
+                                <div class="escala-pista">
+                                    <span class="escala-avance" id="avance"></span>
+                                    <span class="marca-umbral" id="marca-atencion"></span>
+                                    <span class="marca-umbral" id="marca-excelente"></span>
+                                </div>
+                                <div class="escala-extremos"><span>0</span><span>100</span></div>
+                            </div>
+                            <p id="categoria" class="estado-inicial">Aún sin diagnóstico</p>
+                        </div>
+                        <div id="detalle" hidden>
+                            <section class="detalle-seccion" aria-labelledby="titulo-limitante">
+                                <h3 id="titulo-limitante">Variable limitante</h3>
+                                <p id="limitante"></p>
+                            </section>
+                            <section class="detalle-seccion" aria-labelledby="titulo-alertas">
+                                <h3 id="titulo-alertas">Variables fuera del rango ideal</h3>
+                                <div id="alertas"></div>
+                            </section>
+                        </div>
+                        <p class="orientacion" id="orientacion">Completa las mediciones o prueba el ejemplo para ver el diagnóstico.</p>
+                    </div>
+                    <p class="nota">Índice definido por el proyecto y calibrado con datos sintéticos. Algunos rangos son provisionales.</p>
+                </aside>
+            </div>
+        </section>
+        <section id="vista-graficas" role="tabpanel" aria-labelledby="tab-graficas" tabindex="0" hidden>
+            <header class="encabezado">
+                <h1>Gráficas del proyecto</h1>
+                <p>Distribución del índice y evaluación de los modelos con datos sintéticos.</p>
+            </header>
+            <div class="galeria">
+                <article class="panel grafica">
+                    <h2>Distribución del índice</h2>
+                    <p>Distribución de las 1.200 muestras con los cortes de Atención y Excelente.</p>
+                    <a href="/figuras/16_indice_v2_distribucion.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Distribución del índice (abre otra pestaña)">
+                        <img src="/figuras/16_indice_v2_distribucion.png" alt="Histograma del índice de 0 a 100 con marcas en 50 y 90." loading="lazy" decoding="async">
+                        <span>Ver imagen completa</span>
+                    </a>
+                </article>
+                <article class="panel grafica">
+                    <h2>Predicciones por modelo</h2>
+                    <p>Compara los valores predichos y calculados para el conjunto de prueba.</p>
+                    <a href="/figuras/17_predicho_vs_real_all_models.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Predicciones por modelo (abre otra pestaña)">
+                        <img src="/figuras/17_predicho_vs_real_all_models.png" alt="Gráficos de dispersión con predicciones frente al índice calculado para cinco modelos." loading="lazy" decoding="async">
+                        <span>Ver imagen completa</span>
+                    </a>
+                </article>
+                <article class="panel grafica">
+                    <h2>Residuos del mejor modelo</h2>
+                    <p>Muestra cómo se distribuyen las diferencias entre el índice calculado y el predicho.</p>
+                    <a href="/figuras/18_residuos_mejor_modelo.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Residuos del mejor modelo (abre otra pestaña)">
+                        <img src="/figuras/18_residuos_mejor_modelo.png" alt="Cuatro gráficos de residuos que muestran su distribución, dispersión y orden." loading="lazy" decoding="async">
+                        <span>Ver imagen completa</span>
+                    </a>
+                </article>
+                <article class="panel grafica">
+                    <h2>Coeficientes de Lineal y Ridge</h2>
+                    <p>Compara el aporte de las nueve variables en ambas regresiones lineales.</p>
+                    <a href="/figuras/19_coeficientes_lineal_ridge.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Coeficientes de Lineal y Ridge (abre otra pestaña)">
+                        <img src="/figuras/19_coeficientes_lineal_ridge.png" alt="Gráfico de barras de los coeficientes estandarizados de la regresión lineal y Ridge." loading="lazy" decoding="async">
+                        <span>Ver imagen completa</span>
+                    </a>
+                </article>
+                <article class="panel grafica">
+                    <h2>Importancia de variables en Random Forest</h2>
+                    <p>Indica qué variables tuvieron mayor peso en el modelo entrenado.</p>
+                    <a href="/figuras/20_rf_importancia_regressor.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Importancia de variables en Random Forest (abre otra pestaña)">
+                        <img src="/figuras/20_rf_importancia_regressor.png" alt="Gráfico de barras donde la humedad del suelo y el nitrógeno dominan la importancia de variables." loading="lazy" decoding="async">
+                        <span>Ver imagen completa</span>
+                    </a>
+                </article>
+                <article class="panel grafica">
+                    <h2>Comparación de 2 frente a 11 variables</h2>
+                    <p>Contrasta el R² en prueba para los modelos entrenados con dos y once entradas.</p>
+                    <a href="/figuras/21_comparacion_11vs2_vars.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Comparación de 2 frente a 11 variables (abre otra pestaña)">
+                        <img src="/figuras/21_comparacion_11vs2_vars.png" alt="Gráfico de barras que compara el R² por modelo con 2 y con 11 variables." loading="lazy" decoding="async">
+                        <span>Ver imagen completa</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
