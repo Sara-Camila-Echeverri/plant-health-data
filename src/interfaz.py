@@ -19,6 +19,22 @@ ARCHIVOS = {
 }
 FIGURAS = WEB.parent.parent / "reports" / "figures"
 GRAFICAS_PUBLICADAS = {
+    "/figuras/01_histogramas_distribucion.png": "01_histogramas_distribucion.png",
+    "/figuras/02_boxplots_ambientales.png": "02_boxplots_ambientales.png",
+    "/figuras/02_boxplots_fisiologicas.png": "02_boxplots_fisiologicas.png",
+    "/figuras/03_correlacion_heatmap.png": "03_correlacion_heatmap.png",
+    "/figuras/04_target_countplot.png": "04_target_countplot.png",
+    "/figuras/05_pairplot_fisiologicas.png": "05_pairplot_fisiologicas.png",
+    "/figuras/06_pairplot_ambientales.png": "06_pairplot_ambientales.png",
+    "/figuras/07_indice_salud_distribucion.png": "07_indice_salud_distribucion.png",
+    "/figuras/08_predicho_vs_real.png": "08_predicho_vs_real.png",
+    "/figuras/09_analisis_residuos_lineal.png": "09_analisis_residuos_lineal.png",
+    "/figuras/10_coeficientes_lineal_vs_ridge.png": "10_coeficientes_lineal_vs_ridge.png",
+    "/figuras/11_cv_r2_boxplots.png": "11_cv_r2_boxplots.png",
+    "/figuras/12_importancia_variables.png": "12_importancia_variables.png",
+    "/figuras/13_confusion_matrices.png": "13_confusion_matrices.png",
+    "/figuras/14_cv_accuracy_boxplot.png": "14_cv_accuracy_boxplot.png",
+    "/figuras/15_rf_top10_importancia.png": "15_rf_top10_importancia.png",
     "/figuras/16_indice_v2_distribucion.png": "16_indice_v2_distribucion.png",
     "/figuras/17_predicho_vs_real_all_models.png": "17_predicho_vs_real_all_models.png",
     "/figuras/18_residuos_mejor_modelo.png": "18_residuos_mejor_modelo.png",

@@ -86,58 +86,194 @@
         <section id="vista-graficas" role="tabpanel" aria-labelledby="tab-graficas" tabindex="0" hidden>
             <header class="encabezado">
                 <h1>Gráficas del proyecto</h1>
-                <p>Distribución del índice y evaluación de los modelos con datos sintéticos.</p>
+                <p>Exploración de los datos sintéticos y resultados de regresión y clasificación.</p>
             </header>
-            <div class="galeria">
-                <article class="panel grafica">
-                    <h2>Distribución del índice</h2>
-                    <p>Distribución de las 1.200 muestras con los cortes de Atención y Excelente.</p>
-                    <a href="/figuras/16_indice_v2_distribucion.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Distribución del índice (abre otra pestaña)">
-                        <img src="/figuras/16_indice_v2_distribucion.png" alt="Histograma del índice de 0 a 100 con marcas en 50 y 90." loading="lazy" decoding="async">
-                        <span>Ver imagen completa</span>
-                    </a>
-                </article>
-                <article class="panel grafica">
-                    <h2>Predicciones por modelo</h2>
-                    <p>Compara los valores predichos y calculados para el conjunto de prueba.</p>
-                    <a href="/figuras/17_predicho_vs_real_all_models.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Predicciones por modelo (abre otra pestaña)">
-                        <img src="/figuras/17_predicho_vs_real_all_models.png" alt="Gráficos de dispersión con predicciones frente al índice calculado para cinco modelos." loading="lazy" decoding="async">
-                        <span>Ver imagen completa</span>
-                    </a>
-                </article>
-                <article class="panel grafica">
-                    <h2>Residuos del mejor modelo</h2>
-                    <p>Muestra cómo se distribuyen las diferencias entre el índice calculado y el predicho.</p>
-                    <a href="/figuras/18_residuos_mejor_modelo.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Residuos del mejor modelo (abre otra pestaña)">
-                        <img src="/figuras/18_residuos_mejor_modelo.png" alt="Cuatro gráficos de residuos que muestran su distribución, dispersión y orden." loading="lazy" decoding="async">
-                        <span>Ver imagen completa</span>
-                    </a>
-                </article>
-                <article class="panel grafica">
-                    <h2>Coeficientes de Lineal y Ridge</h2>
-                    <p>Compara el aporte de las nueve variables en ambas regresiones lineales.</p>
-                    <a href="/figuras/19_coeficientes_lineal_ridge.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Coeficientes de Lineal y Ridge (abre otra pestaña)">
-                        <img src="/figuras/19_coeficientes_lineal_ridge.png" alt="Gráfico de barras de los coeficientes estandarizados de la regresión lineal y Ridge." loading="lazy" decoding="async">
-                        <span>Ver imagen completa</span>
-                    </a>
-                </article>
-                <article class="panel grafica">
-                    <h2>Importancia de variables en Random Forest</h2>
-                    <p>Indica qué variables tuvieron mayor peso en el modelo entrenado.</p>
-                    <a href="/figuras/20_rf_importancia_regressor.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Importancia de variables en Random Forest (abre otra pestaña)">
-                        <img src="/figuras/20_rf_importancia_regressor.png" alt="Gráfico de barras donde la humedad del suelo y el nitrógeno dominan la importancia de variables." loading="lazy" decoding="async">
-                        <span>Ver imagen completa</span>
-                    </a>
-                </article>
-                <article class="panel grafica">
-                    <h2>Comparación de 2 frente a 11 variables</h2>
-                    <p>Contrasta el R² en prueba para los modelos entrenados con dos y once entradas.</p>
-                    <a href="/figuras/21_comparacion_11vs2_vars.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Comparación de 2 frente a 11 variables (abre otra pestaña)">
-                        <img src="/figuras/21_comparacion_11vs2_vars.png" alt="Gráfico de barras que compara el R² por modelo con 2 y con 11 variables." loading="lazy" decoding="async">
-                        <span>Ver imagen completa</span>
-                    </a>
-                </article>
-            </div>
+            <nav class="indice-graficas" aria-label="Secciones de gráficas">
+                <a href="#actuales">Índice y regresión actuales</a>
+                <a href="#exploracion">Análisis exploratorio</a>
+                <a href="#regresion-anterior">Regresión anterior</a>
+                <a href="#clasificacion">Clasificación de estados</a>
+            </nav>
+            <section id="actuales" class="grupo-graficas" aria-labelledby="titulo-actuales">
+                <h2 id="titulo-actuales">Índice y regresión actuales</h2>
+                <div class="galeria">
+                    <article class="panel grafica">
+                        <h3>Distribución del índice</h3>
+                        <p>Distribución de las 1.200 muestras con los cortes de Atención y Excelente.</p>
+                        <a href="/figuras/16_indice_v2_distribucion.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Distribución del índice (abre otra pestaña)">
+                            <img src="/figuras/16_indice_v2_distribucion.png" alt="Histograma del índice de 0 a 100 con marcas en 50 y 90." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Predicciones por modelo</h3>
+                        <p>Compara los valores predichos y calculados para el conjunto de prueba.</p>
+                        <a href="/figuras/17_predicho_vs_real_all_models.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Predicciones por modelo (abre otra pestaña)">
+                            <img src="/figuras/17_predicho_vs_real_all_models.png" alt="Gráficos de dispersión con predicciones frente al índice calculado para cinco modelos." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Residuos del mejor modelo</h3>
+                        <p>Muestra cómo se distribuyen las diferencias entre el índice calculado y el predicho.</p>
+                        <a href="/figuras/18_residuos_mejor_modelo.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Residuos del mejor modelo (abre otra pestaña)">
+                            <img src="/figuras/18_residuos_mejor_modelo.png" alt="Cuatro gráficos de residuos que muestran su distribución, dispersión y orden." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Coeficientes de Lineal y Ridge</h3>
+                        <p>Compara el aporte de las nueve variables en ambas regresiones lineales.</p>
+                        <a href="/figuras/19_coeficientes_lineal_ridge.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Coeficientes de Lineal y Ridge (abre otra pestaña)">
+                            <img src="/figuras/19_coeficientes_lineal_ridge.png" alt="Gráfico de barras de los coeficientes estandarizados de la regresión lineal y Ridge." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Importancia de variables en Random Forest</h3>
+                        <p>Indica qué variables tuvieron mayor peso en el modelo entrenado.</p>
+                        <a href="/figuras/20_rf_importancia_regressor.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Importancia de variables en Random Forest (abre otra pestaña)">
+                            <img src="/figuras/20_rf_importancia_regressor.png" alt="Gráfico de barras donde la humedad del suelo y el nitrógeno dominan la importancia de variables." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Comparación de 2 frente a 11 variables</h3>
+                        <p>Contrasta el R² en prueba para los modelos entrenados con dos y once entradas.</p>
+                        <a href="/figuras/21_comparacion_11vs2_vars.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Comparación de 2 frente a 11 variables (abre otra pestaña)">
+                            <img src="/figuras/21_comparacion_11vs2_vars.png" alt="Gráfico de barras que compara el R² por modelo con 2 y con 11 variables." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                </div>
+            </section>
+            <section id="exploracion" class="grupo-graficas" aria-labelledby="titulo-exploracion">
+                <h2 id="titulo-exploracion">Análisis exploratorio</h2>
+                <div class="galeria">
+                    <article class="panel grafica">
+                        <h3>Distribución de las mediciones</h3>
+                        <a href="/figuras/01_histogramas_distribucion.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Distribución de las mediciones (abre otra pestaña)">
+                            <img src="/figuras/01_histogramas_distribucion.png" alt="Histogramas de las variables del dataset." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Variables ambientales por estado</h3>
+                        <a href="/figuras/02_boxplots_ambientales.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Variables ambientales por estado (abre otra pestaña)">
+                            <img src="/figuras/02_boxplots_ambientales.png" alt="Diagramas de caja de las mediciones ambientales por estado de salud." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Variables fisiológicas por estado</h3>
+                        <a href="/figuras/02_boxplots_fisiologicas.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Variables fisiológicas por estado (abre otra pestaña)">
+                            <img src="/figuras/02_boxplots_fisiologicas.png" alt="Diagramas de caja de las mediciones fisiológicas por estado de salud." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Correlación entre variables</h3>
+                        <a href="/figuras/03_correlacion_heatmap.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Correlación entre variables (abre otra pestaña)">
+                            <img src="/figuras/03_correlacion_heatmap.png" alt="Mapa de calor con las correlaciones entre variables numéricas." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Conteo por estado de salud</h3>
+                        <a href="/figuras/04_target_countplot.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Conteo por estado de salud (abre otra pestaña)">
+                            <img src="/figuras/04_target_countplot.png" alt="Gráfico de barras con las muestras por categoría de Plant_Health_Status." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Relaciones entre variables fisiológicas</h3>
+                        <a href="/figuras/05_pairplot_fisiologicas.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Relaciones entre variables fisiológicas (abre otra pestaña)">
+                            <img src="/figuras/05_pairplot_fisiologicas.png" alt="Dispersión y distribuciones por pares de variables fisiológicas." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Relaciones entre variables ambientales</h3>
+                        <a href="/figuras/06_pairplot_ambientales.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Relaciones entre variables ambientales (abre otra pestaña)">
+                            <img src="/figuras/06_pairplot_ambientales.png" alt="Dispersión y distribuciones por pares de variables ambientales." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                </div>
+            </section>
+            <section id="regresion-anterior" class="grupo-graficas" aria-labelledby="titulo-regresion-anterior">
+                <h2 id="titulo-regresion-anterior">Regresión anterior</h2>
+                <div class="galeria">
+                    <article class="panel grafica">
+                        <h3>Distribución del índice anterior</h3>
+                        <a href="/figuras/07_indice_salud_distribucion.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Distribución del índice anterior (abre otra pestaña)">
+                            <img src="/figuras/07_indice_salud_distribucion.png" alt="Histograma y diagramas de caja del índice de la corrida anterior." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Predicciones de la corrida anterior</h3>
+                        <a href="/figuras/08_predicho_vs_real.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Predicciones de la corrida anterior (abre otra pestaña)">
+                            <img src="/figuras/08_predicho_vs_real.png" alt="Comparación entre índices predichos y calculados en la primera corrida de regresión." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Residuos de la regresión lineal</h3>
+                        <a href="/figuras/09_analisis_residuos_lineal.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Residuos de la regresión lineal (abre otra pestaña)">
+                            <img src="/figuras/09_analisis_residuos_lineal.png" alt="Diagnóstico de residuos del modelo lineal de la corrida anterior." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Coeficientes de Lineal y Ridge</h3>
+                        <a href="/figuras/10_coeficientes_lineal_vs_ridge.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Coeficientes de Lineal y Ridge (abre otra pestaña)">
+                            <img src="/figuras/10_coeficientes_lineal_vs_ridge.png" alt="Comparación de coeficientes de la primera corrida de regresión." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>R² en validación cruzada</h3>
+                        <a href="/figuras/11_cv_r2_boxplots.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: R² en validación cruzada (abre otra pestaña)">
+                            <img src="/figuras/11_cv_r2_boxplots.png" alt="Diagramas de caja de los resultados por fold de la regresión anterior." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                </div>
+            </section>
+            <section id="clasificacion" class="grupo-graficas" aria-labelledby="titulo-clasificacion">
+                <h2 id="titulo-clasificacion">Clasificación de estados</h2>
+                <div class="galeria">
+                    <article class="panel grafica">
+                        <h3>Importancia de variables en clasificación</h3>
+                        <a href="/figuras/12_importancia_variables.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Importancia de variables en clasificación (abre otra pestaña)">
+                            <img src="/figuras/12_importancia_variables.png" alt="Comparación de la importancia de variables en los clasificadores." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Matrices de confusión</h3>
+                        <a href="/figuras/13_confusion_matrices.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Matrices de confusión (abre otra pestaña)">
+                            <img src="/figuras/13_confusion_matrices.png" alt="Cruces entre los estados de salud observados y los predichos por cada clasificador." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Exactitud en validación cruzada</h3>
+                        <a href="/figuras/14_cv_accuracy_boxplot.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Exactitud en validación cruzada (abre otra pestaña)">
+                            <img src="/figuras/14_cv_accuracy_boxplot.png" alt="Distribución de la exactitud por fold de los modelos de clasificación." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                    <article class="panel grafica">
+                        <h3>Diez variables más importantes en Random Forest</h3>
+                        <a href="/figuras/15_rf_top10_importancia.png" target="_blank" rel="noopener" aria-label="Ver imagen completa: Diez variables más importantes en Random Forest (abre otra pestaña)">
+                            <img src="/figuras/15_rf_top10_importancia.png" alt="Barras de importancia del clasificador Random Forest." loading="lazy" decoding="async">
+                            <span>Ver imagen completa</span>
+                        </a>
+                    </article>
+                </div>
+            </section>
         </section>
     </main>
 </body>
